@@ -34,7 +34,7 @@ sap.ui.define([
             },
 
             onAfterRendering: async function () {
-                console.log(window.location);
+                
                 console.log(window.location);
                 if (window?.location?.hash.includes("TaskCollection")) {
                     setTimeout(() => {
