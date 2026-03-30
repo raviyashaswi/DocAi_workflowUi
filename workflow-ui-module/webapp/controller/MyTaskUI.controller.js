@@ -7,7 +7,7 @@ sap.ui.define([
     function (Controller) {
         "use strict";
 
-        return Controller.extend("com.cpi.docudata.workflowuimodule.controller.MyTaskUI", {
+        return  Controller.extend("com.cpi.docudata.workflowuimodule.controller.MyTaskUI", {
 
             formatter: {
                 confidenceState: function (fConfidence) {
