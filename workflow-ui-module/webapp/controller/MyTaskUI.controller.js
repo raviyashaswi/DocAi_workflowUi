@@ -10,6 +10,9 @@ sap.ui.define([
         return  Controller.extend("com.cpi.docudata.workflowuimodule.controller.MyTaskUI", {
 
             formatter: {
+
+
+
                 confidenceState: function (fConfidence) {
                     if (fConfidence >= 0.66) {
                         return "Success";
@@ -31,6 +34,7 @@ sap.ui.define([
             },
 
             onAfterRendering: async function () {
+                console.log(window.location);
                 console.log(window.location);
                 if (window?.location?.hash.includes("TaskCollection")) {
                     setTimeout(() => {
