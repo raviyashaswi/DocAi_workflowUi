@@ -1,0 +1,175 @@
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="com.cpi.docudata.workflowuimodule.controller.MyTaskUI"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <App id="_IDGenApp">
+        <Page id="_IDGenPage" showHeader="false" enableScrolling="true" showFooter="false">
+            <content>
+                <f:SimpleForm id="_IDGenSimpleForm" layout="ColumnLayout" class="sapUiSmallMarginBottom">
+                    <f:content>
+                        <core:Title id="_IDGenTitle" text="Header Info" />
+
+                        <Label id="_IDGenLabel1" text="Document Number" />
+                        <Input id="idDocumentNumber" value="{context>/documentNumber}" liveChange=".onInputChange" valueState="{path: 'context>/documentNumber_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/documentNumber_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel2" text="Document Date" />
+                        <Input id="idDocumentDate" value="{context>/documentDate}" liveChange=".onInputChange" valueState="{path: 'context>/documentDate_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/documentDate_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel3" text="Purchase Order" />
+                        <Input id="idPurchaseOrderNumber" value="{context>/purchaseOrderNumber}" liveChange=".onInputChange" valueState="{path: 'context>/purchaseOrderNumber_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/purchaseOrderNumber_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel4" text="Due Date" />
+                        <Input id="idDueDate" value="{context>/dueDate}" liveChange=".onInputChange" valueState="{path: 'context>/dueDate_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/dueDate_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel5" text="Barcode" />
+                        <Input id="idBarcode" value="{context>/barcode}" liveChange=".onInputChange" valueState="{path: 'context>/barcode_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/barcode_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel6" text="Delivery Note" />
+                        <Input id="idDeliveryNoteNumber" value="{context>/deliveryNoteNumber}" liveChange=".onInputChange" valueState="{path: 'context>/deliveryNoteNumber_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/deliveryNoteNumber_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <core:Title id="_IDGenTitle1" text="Tax &amp; Amounts" />
+
+                        <Label id="_IDGenLabel7" text="Tax ID" />
+                        <Input id="idTaxId" value="{context>/taxId}" liveChange=".onInputChange" valueState="{path: 'context>/taxId_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/taxId_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel8" text="Tax Name" />
+                        <Input id="idTaxName" value="{context>/taxName}" liveChange=".onInputChange" valueState="{path: 'context>/taxName_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/taxName_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel9" text="Tax Amount" />
+                        <Input id="idTaxAmount" value="{context>/taxAmount}" liveChange=".onInputChange" valueState="{path: 'context>/taxAmount_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/taxAmount_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel10" text="Tax Rate" />
+                        <Input id="idTaxRate" value="{context>/taxRate}" liveChange=".onInputChange" valueState="{path: 'context>/taxRate_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/taxRate_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel11" text="Net Amount" />
+                        <Input id="idNetAmount" value="{context>/netAmount}" liveChange=".onInputChange" valueState="{path: 'context>/netAmount_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/netAmount_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel12" text="Gross Amount" />
+                        <Input id="idGrossAmount" value="{context>/grossAmount}" liveChange=".onInputChange" valueState="{path: 'context>/grossAmount_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/grossAmount_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel13" text="Shipping Amount" />
+                        <Input id="idShippingAmount" value="{context>/shippingAmount}" liveChange=".onInputChange" valueState="{path: 'context>/shippingAmount_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/shippingAmount_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel14" text="Currency" />
+                        <Input id="idCurrencyCode" value="{context>/currencyCode}" liveChange=".onInputChange" valueState="{path: 'context>/currencyCode_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/currencyCode_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel15" text="Discount" />
+                        <Input id="idDiscount" value="{context>/discount}" liveChange=".onInputChange" valueState="{path: 'context>/discount_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/discount_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel16" text="Payment Terms" />
+                        <Input id="idPaymentTerms" value="{context>/paymentTerms}" liveChange=".onInputChange" valueState="{path: 'context>/paymentTerms_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/paymentTerms_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <core:Title id="_IDGenTitle2" text="Receiver" />
+
+                        <Label id="_IDGenLabel17" text="Name" />
+                        <Input id="idReceiverName" value="{context>/receiverName}" liveChange=".onInputChange" valueState="{path: 'context>/receiverName_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverName_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel18" text="Contact" />
+                        <Input id="idReceiverContact" value="{context>/receiverContact}" liveChange=".onInputChange" valueState="{path: 'context>/receiverContact_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverContact_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel19" text="Tax ID" />
+                        <Input id="idReceiverTaxId" value="{context>/receiverTaxId}" liveChange=".onInputChange" valueState="{path: 'context>/receiverTaxId_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverTaxId_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel20" text="Street" />
+                        <Input id="idReceiverStreet" value="{context>/receiverStreet}" liveChange=".onInputChange" valueState="{path: 'context>/receiverStreet_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverStreet_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel21" text="House No." />
+                        <Input id="idReceiverHouseNumber" value="{context>/receiverHouseNumber}" liveChange=".onInputChange" valueState="{path: 'context>/receiverHouseNumber_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverHouseNumber_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel22" text="City" />
+                        <Input id="idReceiverCity" value="{context>/receiverCity}" liveChange=".onInputChange" valueState="{path: 'context>/receiverCity_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverCity_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel23" text="Postal Code" />
+                        <Input id="idReceiverPostalCode" value="{context>/receiverPostalCode}" liveChange=".onInputChange" valueState="{path: 'context>/receiverPostalCode_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverPostalCode_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel24" text="District" />
+                        <Input id="idReceiverDistrict" value="{context>/receiverDistrict}" liveChange=".onInputChange" valueState="{path: 'context>/receiverDistrict_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverDistrict_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel25" text="State" />
+                        <Input id="idReceiverState" value="{context>/receiverState}" liveChange=".onInputChange" valueState="{path: 'context>/receiverState_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverState_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel26" text="Country" />
+                        <Input id="idReceiverCountryCode" value="{context>/receiverCountryCode}" liveChange=".onInputChange" valueState="{path: 'context>/receiverCountryCode_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/receiverCountryCode_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <core:Title id="_IDGenTitle3" text="Sender" />
+
+                        <Label id="_IDGenLabel27" text="Name" />
+                        <Input id="idSenderName" value="{context>/senderName}" liveChange=".onInputChange" valueState="{path: 'context>/senderName_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderName_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel28" text="Bank Account" />
+                        <Input id="idSenderBankAccount" value="{context>/senderBankAccount}" liveChange=".onInputChange" valueState="{path: 'context>/senderBankAccount_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderBankAccount_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel29" text="Street" />
+                        <Input id="idSenderStreet" value="{context>/senderStreet}" liveChange=".onInputChange" valueState="{path: 'context>/senderStreet_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderStreet_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel30" text="House No." />
+                        <Input id="idSenderHouseNumber" value="{context>/senderHouseNumber}" liveChange=".onInputChange" valueState="{path: 'context>/senderHouseNumber_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderHouseNumber_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel31" text="City" />
+                        <Input id="idSenderCity" value="{context>/senderCity}" liveChange=".onInputChange" valueState="{path: 'context>/senderCity_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderCity_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel32" text="Postal Code" />
+                        <Input id="idSenderPostalCode" value="{context>/senderPostalCode}" liveChange=".onInputChange" valueState="{path: 'context>/senderPostalCode_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderPostalCode_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel33" text="District" />
+                        <Input id="idSenderDistrict" value="{context>/senderDistrict}" liveChange=".onInputChange" valueState="{path: 'context>/senderDistrict_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderDistrict_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel34" text="State" />
+                        <Input id="idSenderState" value="{context>/senderState}" liveChange=".onInputChange" valueState="{path: 'context>/senderState_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderState_confidence', formatter: '.formatter.confidenceText'}" />
+
+                        <Label id="_IDGenLabel35" text="Country" />
+                        <Input id="idSenderCountryCode" value="{context>/senderCountryCode}" liveChange=".onInputChange" valueState="{path: 'context>/senderCountryCode_confidence', formatter: '.formatter.confidenceState'}" valueStateText="{path: 'context>/senderCountryCode_confidence', formatter: '.formatter.confidenceText'}" />
+                    </f:content>
+                </f:SimpleForm>
+
+
+                <Table id="_IDGenTable" items="{context>/lineItems}" class="sapUiSmallMarginTop">
+                    <headerToolbar>
+                        <OverflowToolbar id="_IDGenOverflowToolbar">
+                            <Title id="_IDGenTitle5" text="Line Items" level="H2" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                       <Column id="_IDGenColumn1" width="8rem">
+                            <Text id="_IDGenText6" text="Material Number" />
+                        </Column>
+                        <Column id="_IDGenColumn2" width="auto">
+                            <Text id="_IDGenText7" text="Description" />
+                        </Column>
+                        <Column id="_IDGenColumn3" hAlign="End" width="6rem">
+                            <Text id="_IDGenText8" text="Quantity" />
+                        </Column>
+                        <Column id="_IDGenColumn4" width="5rem">
+                            <Text id="_IDGenText9" text="Unit" />
+                        </Column>
+                        <Column id="_IDGenColumn5" hAlign="End" width="8rem">
+                            <Text id="_IDGenText10" text="Unit Price" />
+                        </Column>
+                        <Column id="_IDGenColumn6" hAlign="End" width="8rem">
+                            <Text id="_IDGenText15" text="Net Amount" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="_IDGenColumnListItem1">
+                            <cells>
+                                 <Input id="_IDGenInput7" value="{context>materialNumber/value}" valueState="{path: 'context>materialNumber/confidence', formatter: '.formatter.confidenceState'}" liveChange=".onInputChange" valueStateText="{path: 'context>/senderCountryCode_confidence', formatter: '.formatter.confidenceText'}" />
+
+                                <Input id="_IDGenInput8" value="{context>description/value}" valueState="{path: 'context>description/confidence', formatter: '.formatter.confidenceState'}" liveChange=".onInputChange" valueStateText="{path: 'context>description/confidence', formatter: '.formatter.confidenceText'}"/>
+
+                                <Input id="_IDGenInput9" value="{context>quantity/value}" textAlign="End" valueState="{path: 'context>quantity/confidence', formatter: '.formatter.confidenceState'}" liveChange=".onInputChange" valueStateText="{path: 'context>quantity/confidence', formatter: '.formatter.confidenceText'}" />
+
+                                <Input id="_IDGenInput10" value="{context>unitofMeasure/value}" valueState="{path: 'context>unitofMeasure/confidence', formatter: '.formatter.confidenceState'}" liveChange=".onInputChange" valueStateText="{path: 'context>unitofMeasure/confidence', formatter: '.formatter.confidenceText'}"/>
+
+                                <Input id="_IDGenInput11" value="{context>unitPrice/value}" textAlign="End" valueState="{path: 'context>unitPrice/confidence', formatter: '.formatter.confidenceState'}" liveChange=".onInputChange" valueStateText="{path: 'context>unitPrice/confidence', formatter: '.formatter.confidenceText'}"/>
+
+                                <Input id="_IDGenInput12" value="{context>netAmount/value}" textAlign="End" valueState="{path: 'context>netAmount/confidence', formatter: '.formatter.confidenceState'}" liveChange=".onInputChange" valueStateText="{path: 'context>netAmount/confidence', formatter: '.formatter.confidenceText'}"/>
+                            
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+        </Page>
+    </App>
+</mvc:View>

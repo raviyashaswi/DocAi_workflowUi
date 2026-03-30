@@ -1,0 +1,518 @@
+{
+    "_version": "1.26.0",
+    "sap.app": {
+        "id": "com.cpi.docudata.workflowuimodule",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.8.4",
+            "toolsId": "9161c1e3-2a5c-4a2e-b64f-267131f6d528"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.82.2",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.f": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.ui.table": {},
+                "sap.ushell": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.cpi.docudata.workflowuimodule.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.cpi.docudata.workflowuimodule.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "RouteMyTaskUI",
+                    "pattern": ":?query:",
+                    "target": [
+                        "TargetMyTaskUI"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetMyTaskUI": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MyTaskUI",
+                    "viewName": "MyTaskUI"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "com.cpi.docudata.workflowuimodule.view.MyTaskUI",
+            "type": "XML",
+            "async": true,
+            "id": "MyTaskUI"
+        }
+    },
+    "sap.cloud": {
+        "public": true,
+        "service": "docudata"
+    },
+    "sap.bpa.task": {
+        "_version": "1.0.0",
+        "outcomes": [
+            {
+                "id": "approve",
+                "label": "Approve"
+            },
+            {
+                "id": "reject",
+                "label": "Reject"
+            }
+        ],
+        "inputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "input",
+            "type": "object",
+            "required": [],
+            "properties": {
+                "documentNumber": {
+                    "type": "string",
+                    "title": "Document Number",
+                    "description": "Document Number"
+                },
+                "documentNumber_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Document Number (0-1)"
+                },
+                "taxId": {
+                    "type": "string",
+                    "title": "Tax ID",
+                    "description": "Tax ID"
+                },
+                "taxId_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Tax ID (0-1)"
+                },
+                "taxName": {
+                    "type": "string",
+                    "title": "Tax Name",
+                    "description": "Tax Name"
+                },
+                "taxName_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Tax Name (0-1)"
+                },
+                "purchaseOrderNumber": {
+                    "type": "string",
+                    "title": "Purchase Order Number",
+                    "description": "Purchase Order Number"
+                },
+                "purchaseOrderNumber_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Purchase Order Number (0-1)"
+                },
+                "shippingAmount": {
+                    "type": "number",
+                    "title": "Shipping Amount",
+                    "description": "Shipping Amount"
+                },
+                "shippingAmount_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Shipping Amount (0-1)"
+                },
+                "netAmount": {
+                    "type": "number",
+                    "title": "Net Amount",
+                    "description": "Net Amount"
+                },
+                "netAmount_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Net Amount (0-1)"
+                },
+                "grossAmount": {
+                    "type": "number",
+                    "title": "Gross Amount",
+                    "description": "Gross Amount"
+                },
+                "grossAmount_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Gross Amount (0-1)"
+                },
+                "currencyCode": {
+                    "type": "string",
+                    "title": "Currency Code",
+                    "description": "Currency Code"
+                },
+                "currencyCode_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Currency Code (0-1)"
+                },
+                "receiverContact": {
+                    "type": "string",
+                    "title": "Receiver Contact",
+                    "description": "Receiver Contact"
+                },
+                "receiverContact_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Contact (0-1)"
+                },
+                "documentDate": {
+                    "type": "string",
+                    "title": "Document Date",
+                    "description": "Document Date"
+                },
+                "documentDate_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Document Date (0-1)"
+                },
+                "taxAmount": {
+                    "type": "number",
+                    "title": "Tax Amount",
+                    "description": "Tax Amount"
+                },
+                "taxAmount_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Tax Amount (0-1)"
+                },
+                "taxRate": {
+                    "type": "number",
+                    "title": "Tax Rate",
+                    "description": "Tax Rate"
+                },
+                "taxRate_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Tax Rate (0-1)"
+                },
+                "receiverName": {
+                    "type": "string",
+                    "title": "Receiver Name",
+                    "description": "Receiver Name"
+                },
+                "receiverName_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Name (0-1)"
+                },
+                "receiverAddress": {
+                    "type": "string",
+                    "title": "Receiver Address",
+                    "description": "Receiver Address"
+                },
+                "receiverAddress_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Address (0-1)"
+                },
+                "receiverTaxId": {
+                    "type": "string",
+                    "title": "Receiver Tax ID",
+                    "description": "Receiver Tax ID"
+                },
+                "receiverTaxId_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Tax ID (0-1)"
+                },
+                "deliveryDate": {
+                    "type": "string",
+                    "title": "Delivery Date",
+                    "description": "Delivery Date"
+                },
+                "deliveryDate_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Delivery Date (0-1)"
+                },
+                "paymentTerms": {
+                    "type": "string",
+                    "title": "Payment Terms",
+                    "description": "Payment Terms"
+                },
+                "paymentTerms_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Payment Terms (0-1)"
+                },
+                "deliveryNoteNumber": {
+                    "type": "string",
+                    "title": "Delivery Note Number",
+                    "description": "Delivery Note Number"
+                },
+                "deliveryNoteNumber_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Delivery Note Number (0-1)"
+                },
+                "senderBankAccount": {
+                    "type": "string",
+                    "title": "Sender Bank Account",
+                    "description": "Sender Bank Account"
+                },
+                "senderBankAccount_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Bank Account (0-1)"
+                },
+                "senderAddress": {
+                    "type": "string",
+                    "title": "Sender Address",
+                    "description": "Sender Address"
+                },
+                "senderAddress_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Address (0-1)"
+                },
+                "senderName": {
+                    "type": "string",
+                    "title": "Sender Name",
+                    "description": "Sender Name"
+                },
+                "senderName_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Name (0-1)"
+                },
+                "dueDate": {
+                    "type": "string",
+                    "title": "Due Date",
+                    "description": "Due Date"
+                },
+                "dueDate_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Due Date (0-1)"
+                },
+                "discount": {
+                    "type": "number",
+                    "title": "Discount",
+                    "description": "Discount"
+                },
+                "discount_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Discount (0-1)"
+                },
+                "barcode": {
+                    "type": "string",
+                    "title": "Barcode",
+                    "description": "Barcode"
+                },
+                "barcode_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Barcode (0-1)"
+                },
+                "receiverStreet": {
+                    "type": "string",
+                    "title": "Receiver Street",
+                    "description": "Receiver Street"
+                },
+                "receiverStreet_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Street (0-1)"
+                },
+                "receiverCity": {
+                    "type": "string",
+                    "title": "Receiver City",
+                    "description": "Receiver City"
+                },
+                "receiverCity_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver City (0-1)"
+                },
+                "receiverHouseNumber": {
+                    "type": "string",
+                    "title": "Receiver House Number",
+                    "description": "Receiver House Number"
+                },
+                "receiverHouseNumber_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver House Number (0-1)"
+                },
+                "receiverPostalCode": {
+                    "type": "string",
+                    "title": "Receiver Postal Code",
+                    "description": "Receiver Postal Code"
+                },
+                "receiverPostalCode_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Postal Code (0-1)"
+                },
+                "receiverCountryCode": {
+                    "type": "string",
+                    "title": "Receiver Country Code",
+                    "description": "Receiver Country Code"
+                },
+                "receiverCountryCode_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Country Code (0-1)"
+                },
+                "receiverState": {
+                    "type": "string",
+                    "title": "Receiver State",
+                    "description": "Receiver State"
+                },
+                "receiverState_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver State (0-1)"
+                },
+                "receiverDistrict": {
+                    "type": "string",
+                    "title": "Receiver District",
+                    "description": "Receiver District"
+                },
+                "receiverDistrict_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver District (0-1)"
+                },
+                "receiverExtraAddressPart": {
+                    "type": "string",
+                    "title": "Receiver Extra Address Part",
+                    "description": "Receiver Extra Address Part"
+                },
+                "receiverExtraAddressPart_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Receiver Extra Address Part (0-1)"
+                },
+                "senderStreet": {
+                    "type": "string",
+                    "title": "Sender Street",
+                    "description": "Sender Street"
+                },
+                "senderStreet_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Street (0-1)"
+                },
+                "senderCity": {
+                    "type": "string",
+                    "title": "Sender City",
+                    "description": "Sender City"
+                },
+                "senderCity_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender City (0-1)"
+                },
+                "senderHouseNumber": {
+                    "type": "string",
+                    "title": "Sender House Number",
+                    "description": "Sender House Number"
+                },
+                "senderHouseNumber_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender House Number (0-1)"
+                },
+                "senderPostalCode": {
+                    "type": "string",
+                    "title": "Sender Postal Code",
+                    "description": "Sender Postal Code"
+                },
+                "senderPostalCode_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Postal Code (0-1)"
+                },
+                "senderCountryCode": {
+                    "type": "string",
+                    "title": "Sender Country Code",
+                    "description": "Sender Country Code"
+                },
+                "senderCountryCode_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Country Code (0-1)"
+                },
+                "senderState": {
+                    "type": "string",
+                    "title": "Sender State",
+                    "description": "Sender State"
+                },
+                "senderState_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender State (0-1)"
+                },
+                "senderDistrict": {
+                    "type": "string",
+                    "title": "Sender District",
+                    "description": "Sender District"
+                },
+                "senderDistrict_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender District (0-1)"
+                },
+                "senderExtraAddressPart": {
+                    "type": "string",
+                    "title": "Sender Extra Address Part",
+                    "description": "Sender Extra Address Part"
+                },
+                "senderExtraAddressPart_confidence": {
+                    "type": "number",
+                    "description": "Confidence score for Sender Extra Address Part (0-1)"
+                },
+                "lineItems": {
+                    "type": "array",
+                    "title": "lineItems",
+                    "description": "lineItems"
+                }
+            }
+        },
+        "outputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "output",
+            "type": "object",
+            "properties": {}
+        },
+        "category": "approval"
+    }
+}
